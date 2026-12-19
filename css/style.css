@@ -337,3 +337,22 @@ a.arxiv {
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
+
+/* Justified body text with hyphenation, to keep a straight right margin
+   without wide gaps between words */
+main p,
+.book blockquote p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+  text-wrap: pretty;
+}
+main .section-head p,
+main p.label,
+main p.byline,
+.contact p { text-align: inherit; hyphens: manual; }
+main p.lede { text-align: left; }
+@media (max-width: 600px) {
+  main p, .book blockquote p { text-align: left; }
+}
