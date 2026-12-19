@@ -312,4 +312,32 @@ a.arxiv {
   letter-spacing: 0.04em;
   white-space: nowrap;
   margin-left: 0.25rem;
+/* Teaching: condensed multi-column list grouped by year */
+.teaching-grid {
+  columns: 3 11rem;
+  column-gap: 2rem;
+  column-rule: 1px solid var(--rule);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.t-year {
+  break-inside: avoid;
+  margin-bottom: 1.1rem;
+}
+.t-year h3 {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin: 0 0 0.25rem;
+}
+.t-year ul { list-style: none; margin: 0; padding: 0; }
+.t-year li { margin: 0 0 0.2rem; display: grid; grid-template-columns: 3.4rem 1fr; align-items: baseline; }
+.t-year .term {
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
