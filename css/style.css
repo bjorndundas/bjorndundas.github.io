@@ -356,3 +356,16 @@ main p.lede { text-align: left; }
 @media (max-width: 600px) {
   main p, .book blockquote p { text-align: left; }
 }
+
+/* ---------- Former students page ---------- */
+ol.students .who { font-weight: 700; }
+ol.students .degree {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-left: 0.35rem;
+}
+ol.students .venue { font-size: 1rem; }
+ol.students a.title { font-style: italic; }
