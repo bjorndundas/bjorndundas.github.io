@@ -304,3 +304,12 @@ footer {
   body { background: #fff; }
   a { color: inherit; }
 }
+
+/* arXiv links in bibliography */
+a.arxiv {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  margin-left: 0.25rem;
+}
