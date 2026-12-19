@@ -226,8 +226,9 @@ ol.biblio li {
   display: grid;
   grid-template-columns: 3.5rem 1fr;
   gap: 1rem;
-  padding: 0.85rem 0;
+  padding: 0.6rem 0;
   border-top: 1px solid var(--rule);
+  line-height: 1.5;
 }
 ol.biblio li:first-child { border-top: 0; }
 ol.biblio .year {
@@ -238,7 +239,8 @@ ol.biblio .year {
   font-variant-numeric: tabular-nums;
 }
 ol.biblio .title { font-style: italic; }
-ol.biblio .authors { display: block; color: var(--muted); font-size: 0.92rem; }
+ol.biblio .authors { color: var(--muted); font-size: 0.92rem; }
+ol.biblio .authors::before { content: " \2014  "; }
 ol.biblio .venue { display: block; font-size: 0.92rem; }
 
 /* ---------- Teaching table ---------- */
@@ -305,32 +307,39 @@ footer {
   a { color: inherit; }
 }
 
-/* Teaching: condensed multi-column list grouped by year */
-.teaching-grid {
-  columns: 3 11rem;
-  column-gap: 2rem;
-  column-rule: 1px solid var(--rule);
-  font-size: 0.9rem;
-  line-height: 1.45;
-}
-.t-year {
-  break-inside: avoid;
-  margin-bottom: 1.1rem;
-}
-.t-year h3 {
+/* arXiv links in bibliography */
+a.arxiv {
   font-family: var(--sans);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  color: var(--accent);
-  margin: 0 0 0.25rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  margin-left: 0.25rem;
 }
-.t-year ul { list-style: none; margin: 0; padding: 0; }
-.t-year li { margin: 0 0 0.2rem; display: grid; grid-template-columns: 3.4rem 1fr; align-items: baseline; }
-.t-year .term {
+
+/* Teaching: compact list, one line per course and semester */
+.teaching-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0 50%;
+  transform: translateX(-50%);
+  width: min(68rem, calc(100vw - 2.5rem));
+  columns: 4 14rem;
+  column-gap: 1.75rem;
+  column-rule: 1px solid var(--rule);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+.teaching-list li {
+  break-inside: avoid;
+  display: grid;
+  grid-template-columns: 3.3rem 1fr;
+  align-items: baseline;
+  padding: 0.12rem 0;
+}
+.teaching-list .term {
   font-family: var(--sans);
   font-size: 0.66rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
